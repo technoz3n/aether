@@ -20,8 +20,11 @@
     <h2>server overview</h2>
   </div>
   <md-dialog id="settings-dialog">
-    <div slot="headline">server settings</div>
+    <div slot="headline" class="settings-headline"><span>server settings</span>
+      <md-icon-button id="close-settings" aria-label="close settings"><md-icon>close</md-icon></md-icon-button>
+    </div>
     <form slot="content" id="settings-form">
+      <p id="settings-status" role="status"></p>
       <md-outlined-text-field id="setting-motd" label="server motd"
         supporting-text="aka the message displayed in the server list"></md-outlined-text-field>
       <md-outlined-text-field id="setting-max-players" label="maximum players" type="number"></md-outlined-text-field>
@@ -42,7 +45,6 @@
       <label class="setting-toggle"><span>pvp enabled?</span><md-switch id="setting-pvp"></md-switch></label>
       <label class="setting-toggle"><span>whitelist enabled?</span><md-switch id="setting-white-list"></md-switch></label>
       <label class="setting-toggle"><span>online mode?</span><md-switch id="setting-online-mode"></md-switch></label>
-      <p id="settings-status" role="status"></p>
     </form>
     <div slot="actions">
       <md-text-button id="cancel-settings">cancel</md-text-button>
