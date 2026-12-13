@@ -1,11 +1,44 @@
 import { startServer, stopServer, getStatus, sendCommand, onOutput, getLogHistory } from "./src/minecraft.ts";
 import { getServerSettings, updateServerSettings } from "./src/config.ts";
+
+const allowedHosts = new Set([
+    "127.0.0.1:3000",
+    "localhost:3000"
+]);
+
+function validateRequest(req: Request, url: URL): Response | null {
+    const host = req.headers.get("host")?.toLowerCase();
+    if (!host || !allowedHosts.has(host)) {
+        return new Response("forbidden host", { status: 403 });
+    }
+    const isMutation = !["GET", "HEAD"].includes(req.method);
+    if (url.pathname.startsWith("/api/") && isMutation) {
+        const origin = req.headers.get("origin");
+        if (origin !== `http://${host}`) {
+            return new Response("forbidden origin", { status: 403 });
+        }
+        const contentType = req.headers.get("content-type")
+            ?.split(";")[0]
+            .trim()
+            .toLowerCase();
+        if (contentType !== "application/json") {
+            return new Response("content type must be application/json", {
+                status: 415
+            });
+        }
+    }
+    return null;
+}
+
 Bun.serve({
     hostname: "127.0.0.1",
     port: 3000,
 
     async fetch(req: Request) {
         const url = new URL(req.url);
+        const rejection = validateRequest(req, url);
+        if (rejection) return rejection;
+
         if (url.pathname === "/api/console/stream" && req.method === "GET") {
             const encoder = new TextEncoder();
             let unsubscribe: (() => void) | undefined;
@@ -73,6 +106,9 @@ Bun.serve({
                 body = await req.json();
             } catch {
                 return Response.json({ error: "invalid JSON" }, { status: 400 });
+            }
+            if (!body || typeof body !== "object" || Array.isArray(body)) {
+                return Response.json({ error: "invalid object" }, { status: 400 });
             }
             const command = body.command;
             if (typeof command !== "string" || !command.trim()) {
