@@ -1,4 +1,5 @@
 import { startServer, stopServer, getStatus, sendCommand, onOutput, getLogHistory } from "./src/minecraft.ts";
+import { getServerSettings, updateServerSettings } from "./src/config.ts";
 Bun.serve({
     hostname: "127.0.0.1",
     port: 3000,
@@ -36,6 +37,35 @@ Bun.serve({
                     "X-Accel-Buffering": "no"
                 }
             });
+        }
+        if (url.pathname === "/api/settings" && req.method === "GET") {
+            try {
+                return Response.json(await getServerSettings());
+            } catch (error) {
+                return Response.json(
+                    { error: error instanceof Error ? error.message : "unknown error" },
+                    { status: 500 }
+                );
+            }
+        }
+        if (url.pathname === "/api/settings" && req.method === "PUT") {
+            let body;
+
+            try {
+                body = await req.json();
+            } catch {
+                return Response.json({ error: "invalid JSON" }, { status: 400 });
+            }
+
+            try {
+                await updateServerSettings(body);
+                return Response.json({ success: true, restartRequired: true });
+            } catch (error) {
+                return Response.json(
+                    { error: error instanceof Error ? error.message : "unknown error" },
+                    { status: 400 }
+                );
+            }
         }
         if (url.pathname === "/api/console" && req.method === "POST") {
             let body;

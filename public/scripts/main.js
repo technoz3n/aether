@@ -9,10 +9,10 @@ import '@material/web/switch/switch.js';
 import '@material/web/select/outlined-select.js';
 import '@material/web/select/select-option.js';
 import '@material/web/button/text-button.js';
-
+import { apiRequest } from "./api.js";
+import "./settings.js";
 import { styles as typographyStyles } from
   '@material/web/typography/md-typescale-styles.js';
-
 document.adoptedStyleSheets.push(typographyStyles.styleSheet);
 
 const commandInput = document.querySelector("#terminal-command");
@@ -22,8 +22,6 @@ const serverButton = document.querySelector(".server-start-btn");
 const consoleLog = document.querySelector(".terminal-content-log");
 const terminalBody = document.querySelector(".terminal-body");
 const history = await apiRequest("/api/console/history");
-const settingsButton = document.querySelector(".settings-btn");
-const settingsDialog = document.querySelector("#settings-dialog");
 
 if (history.length > 0) {
   consoleLog.textContent = history.join("\n");
@@ -48,19 +46,6 @@ consoleEvents.onmessage = (event) => {
   log(message);
 };
 
-async function apiRequest(endpoint, method = "GET", body = null) {
-  const response = await fetch(endpoint, {
-    method,
-    headers: body ? { "Content-Type": "application/json" } : {},
-    body: body ? JSON.stringify(body) : null
-  });
-  const result = await response.json();
-  if (!response.ok) {
-    throw new Error(result.error || "request failed");
-  }
-  return result;
-}
-
 function clearInputError() {
   commandInput.error = false;
   commandInput.errorText = "";
@@ -83,10 +68,6 @@ async function sendCommand() {
     commandInput.errorText = error.message;
   }
 }
-
-settingsButton.addEventListener("click", () => {
-  settingsDialog.show();
-});
 
 sendButton.addEventListener("click", sendCommand);
 

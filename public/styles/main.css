@@ -36,6 +36,28 @@ md-dialog {
   --md-sys-color-on-surface: #e8e0ed;
 }
 
+
+#settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: min(320px, 75vw);
+}
+
+.setting-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--md-sys-color-on-surface);
+}
+
+#settings-status {
+  color: var(--dim);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+
 body {
   margin: 0;
   background: var(--md-sys-color-background);

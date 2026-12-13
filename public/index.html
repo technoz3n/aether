@@ -13,20 +13,42 @@
   <link rel="stylesheet" href="./styles/main.css">
   <script type="module" src="/bundle.js"></script>
 </head>
-<md-dialog id="settings-dialog">
-  <div slot="headline">server settings</div>
-  <form slot="content" id="settings-form" method="dialog">
-  </form>
-  <div slot="actions">
-    <md-text-button form="settings-form" value="cancel">cancel</md-text-button>
-    <md-filled-button id="save-settings">save changes</md-filled-button>
-  </div>
-</md-dialog>
+
 <body>
   <div class="title">
     <h1>æther</h1>
     <h2>server overview</h2>
   </div>
+  <md-dialog id="settings-dialog">
+    <div slot="headline">server settings</div>
+    <form slot="content" id="settings-form">
+      <md-outlined-text-field id="setting-motd" label="server motd"
+        supporting-text="aka the message displayed in the server list"></md-outlined-text-field>
+      <md-outlined-text-field id="setting-max-players" label="maximum players" type="number"></md-outlined-text-field>
+      <md-outlined-select id="setting-difficulty" label="difficulty">
+        <md-select-option value="peaceful"><div slot="headline">peaceful</div></md-select-option>
+        <md-select-option value="easy"><div slot="headline">easy</div></md-select-option>
+        <md-select-option value="normal"><div slot="headline">normal</div></md-select-option>
+        <md-select-option value="hard"><div slot="headline">hard</div></md-select-option>
+      </md-outlined-select>
+      <md-outlined-select id="setting-gamemode" label="default gamemode">
+        <md-select-option value="survival"><div slot="headline">survival</div></md-select-option>
+        <md-select-option value="creative"><div slot="headline">creative</div></md-select-option>
+        <md-select-option value="adventure"><div slot="headline">adventure</div></md-select-option>
+        <md-select-option value="spectator"><div slot="headline">spectator</div></md-select-option>
+      </md-outlined-select>
+      <md-outlined-text-field id="setting-view-distance" label="view distance" type="number"></md-outlined-text-field>
+      <md-outlined-text-field id="setting-simulation-distance" label="simulation distance"type="number"></md-outlined-text-field>
+      <label class="setting-toggle"><span>pvp enabled?</span><md-switch id="setting-pvp"></md-switch></label>
+      <label class="setting-toggle"><span>whitelist enabled?</span><md-switch id="setting-white-list"></md-switch></label>
+      <label class="setting-toggle"><span>online mode?</span><md-switch id="setting-online-mode"></md-switch></label>
+      <p id="settings-status" role="status"></p>
+    </form>
+    <div slot="actions">
+      <md-text-button id="cancel-settings">cancel</md-text-button>
+      <md-filled-button id="save-settings">save changes</md-filled-button>
+    </div>
+  </md-dialog>
   <div class="terminal">
     <div class="terminal-head">
       <span class="terminal-label">console</span>
