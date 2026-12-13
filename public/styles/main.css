@@ -1,0 +1,121 @@
+:root {
+  color-scheme: dark;
+  font-family: "Geist", sans-serif;
+  --terminal: #151517;
+  --dim: #929298;
+  --md-sys-color-primary: #c6a0ff;
+  --md-sys-color-on-primary: #32105d;
+  --md-sys-color-background: #121116;
+  --md-sys-color-surface: #121116;
+  --md-sys-color-surface-container: #211e26;
+  --md-sys-color-on-surface: #e8e0ed;
+  --md-sys-color-outline: #918a99;
+  --md-filled-button-container-shape: 12px;
+  --md-outlined-button-container-shape: 12px;
+  --md-sys-typescale-body-large-font: "Geist";
+  --md-sys-typescale-body-medium-font: "Geist";
+  --md-sys-typescale-body-small-font: "Geist";
+
+  --md-sys-typescale-title-large-font: "Geist";
+  --md-sys-typescale-title-medium-font: "Geist";
+  --md-sys-typescale-title-small-font: "Geist";
+
+  --md-sys-typescale-headline-large-font: "Geist";
+  --md-sys-typescale-headline-medium-font: "Geist";
+  --md-sys-typescale-headline-small-font: "Geist";
+
+  --md-sys-typescale-label-large-font: "Geist";
+  --md-sys-typescale-label-medium-font: "Geist";
+  --md-sys-typescale-label-small-font: "Geist";
+}
+
+body {
+  margin: 0;
+  background: var(--md-sys-color-background);
+  color: var(--md-sys-color-on-surface);
+  padding: 16px 32px 28px;
+}
+
+h1 {
+  margin-bottom: 2px;
+}
+
+h2 {
+  margin-top: 2px;
+}
+
+code,
+pre {
+  font-family: "Geist Mono", monospace;
+}
+
+.control-btn {
+  margin: 4px;
+  --md-filled-button-container-height: 34px;
+  --md-filled-button-leading-space: 24px;
+  --md-filled-button-trailing-space: 24px;
+  --md-outlined-button-container-height: 34px;
+  --md-outlined-button-leading-space: 24px;
+  --md-outlined-button-trailing-space: 24px;
+}
+
+.terminal {
+  margin: 24px 0 24px;
+  overflow: hidden;
+
+  background: var(--terminal);
+  border: 1px solid rgb(255 255 255 / 5%);
+  border-radius: 8px;
+  font-family: "Geist Mono", monospace;
+}
+
+.terminal-btn {
+  --md-filled-button-container-height: 12px;
+  --md-filled-button-leading-space: 12px;
+  --md-filled-button-trailing-space: 12px;
+}
+
+.terminal-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 6px;
+}
+
+.terminal-input md-outlined-text-field {
+  flex: 1;
+  min-width: 0;
+  --md-outlined-text-field-top-space: 8px;
+  --md-outlined-text-field-bottom-space: 8px;
+  --md-outlined-text-field-input-text-size: 14px;
+  --md-outlined-text-field-input-text-line-height: 20px;
+}
+
+.terminal-head {
+  min-height: 34px;
+  padding: 0 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(255 255 255 / 5%);
+}
+
+.terminal-label {
+  color: var(--dim);
+  font-size: 1rem;
+}
+
+
+.terminal-body {
+  padding: 12px 14px 14px;
+  overflow-x: auto;
+  color: #d4d4d8;
+  background-color: #000000;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.terminal code {
+  font-size: 1rem;
+}

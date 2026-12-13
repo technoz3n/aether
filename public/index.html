@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>aether</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/main.css">
+  <script type="module" src="/bundle.js"></script>
+</head>
+
+<body>
+  <main>
+    <h1>aether</h1>
+    <h2>server overview</h2>
+  </main>
+  <div class="terminal">
+    <div class="terminal-head">
+      <span class="terminal-label">console</span>
+      <md-filled-button class="terminal-btn">clear log</md-filled-button>
+    </div>
+    <div class="terminal-body"><code class="terminal-content-log">nothing to display (yet)</code></div>
+    <div class="terminal-input">
+      <md-outlined-text-field id="terminal-command" label="enter a command"></md-outlined-text-field>
+      <md-filled-button class="control-btn" id="send-command"><md-icon slot="icon">send</md-icon>send</md-filled-button>
+    </div>
+  </div>
+  <md-filled-button class="control-btn server-start-btn">start server</md-filled-button>
+  <md-outlined-button class="control-btn settings-btn">settings</md-outlined-button>
+</body>
+
+</html>

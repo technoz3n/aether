@@ -1,0 +1,34 @@
+{
+  "name": "aether",
+  "version": "1.0.0",
+  "description": "small selfhosted minecraft server frontend",
+  "keywords": [
+    "minecraft"
+  ],
+  "homepage": "https://github.com/technoz3n/aether#readme",
+  "bugs": {
+    "url": "https://github.com/technoz3n/aether/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/technoz3n/aether.git"
+  },
+  "license": "GPL-3.0-only",
+  "author": "technoz3n",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "dev:server": "bun --watch server.ts",
+    "dev:build": "rollup -p @rollup/plugin-node-resolve public/scripts/main.js -o public/bundle.js --watch",
+    "build": "rollup -p @rollup/plugin-node-resolve public/scripts/main.js -o public/bundle.js",
+    "start": "bun run build && bun server.ts"
+  },
+  "dependencies": {
+    "@material/web": "^2.5.0"
+  },
+  "devDependencies": {
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@types/bun": "^1.4.5",
+    "rollup": "^4.71.0"
+  }
+}
