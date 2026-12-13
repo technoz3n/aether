@@ -35,7 +35,10 @@ body {
   color: var(--md-sys-color-on-surface);
   padding: 16px 32px 28px;
 }
-
+.title {
+  align-content: center;
+  text-align: center;
+}
 h1 {
   margin-bottom: 2px;
 }
@@ -109,7 +112,8 @@ pre {
 
 .terminal-body {
   padding: 12px 14px 14px;
-  overflow-x: auto;
+  max-height: 360px;
+  overflow: auto;
   color: #d4d4d8;
   background-color: #000000;
   font-size: 1rem;
@@ -117,5 +121,9 @@ pre {
 }
 
 .terminal code {
+  display: block;
+  font-family: "Geist Mono", monospace;
   font-size: 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

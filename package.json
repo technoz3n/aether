@@ -18,7 +18,7 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "dev:server": "bun --watch server.ts",
+    "dev:server": "bun run server.ts",
     "dev:build": "rollup -p @rollup/plugin-node-resolve public/scripts/main.js -o public/bundle.js --watch",
     "build": "rollup -p @rollup/plugin-node-resolve public/scripts/main.js -o public/bundle.js",
     "start": "bun run build && bun server.ts"
