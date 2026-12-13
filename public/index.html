@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>aether</title>
+  <title>æther</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
@@ -13,10 +13,18 @@
   <link rel="stylesheet" href="./styles/main.css">
   <script type="module" src="/bundle.js"></script>
 </head>
-
+<md-dialog id="settings-dialog">
+  <div slot="headline">server settings</div>
+  <form slot="content" id="settings-form" method="dialog">
+  </form>
+  <div slot="actions">
+    <md-text-button form="settings-form" value="cancel">cancel</md-text-button>
+    <md-filled-button id="save-settings">save changes</md-filled-button>
+  </div>
+</md-dialog>
 <body>
   <div class="title">
-    <h1>aether</h1>
+    <h1>æther</h1>
     <h2>server overview</h2>
   </div>
   <div class="terminal">

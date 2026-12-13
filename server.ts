@@ -8,15 +8,23 @@ Bun.serve({
         if (url.pathname === "/api/console/stream" && req.method === "GET") {
             const encoder = new TextEncoder();
             let unsubscribe: (() => void) | undefined;
+            let closed = false;
             const stream = new ReadableStream({
                 start(controller) {
                     unsubscribe = onOutput((message) => {
-                        controller.enqueue(
-                            encoder.encode(`data: ${JSON.stringify({ message })}\n\n`)
-                        );
+                        if (closed) return;
+                        try {
+                            controller.enqueue(
+                                encoder.encode(`data: ${JSON.stringify({ message })}\n\n`)
+                            );
+                        } catch {
+                            closed = true;
+                            unsubscribe?.();
+                        }
                     });
                 },
                 cancel() {
+                    closed = true;
                     unsubscribe?.();
                 }
             });
@@ -24,7 +32,8 @@ Bun.serve({
                 headers: {
                     "Content-Type": "text/event-stream",
                     "Cache-Control": "no-cache",
-                    "Connection": "keep-alive"
+                    "Connection": "keep-alive",
+                    "X-Accel-Buffering": "no"
                 }
             });
         }

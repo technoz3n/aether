@@ -4,6 +4,11 @@ import '@material/web/iconbutton/icon-button.js';
 import '@material/web/iconbutton/filled-icon-button.js';
 import '@material/web/icon/icon.js';
 import '@material/web/textfield/outlined-text-field.js';
+import '@material/web/dialog/dialog.js';
+import '@material/web/switch/switch.js';
+import '@material/web/select/outlined-select.js';
+import '@material/web/select/select-option.js';
+import '@material/web/button/text-button.js';
 
 import { styles as typographyStyles } from
   '@material/web/typography/md-typescale-styles.js';
@@ -17,6 +22,9 @@ const serverButton = document.querySelector(".server-start-btn");
 const consoleLog = document.querySelector(".terminal-content-log");
 const terminalBody = document.querySelector(".terminal-body");
 const history = await apiRequest("/api/console/history");
+const settingsButton = document.querySelector(".settings-btn");
+const settingsDialog = document.querySelector("#settings-dialog");
+
 if (history.length > 0) {
   consoleLog.textContent = history.join("\n");
 } else {
@@ -75,6 +83,10 @@ async function sendCommand() {
     commandInput.errorText = error.message;
   }
 }
+
+settingsButton.addEventListener("click", () => {
+  settingsDialog.show();
+});
 
 sendButton.addEventListener("click", sendCommand);
 

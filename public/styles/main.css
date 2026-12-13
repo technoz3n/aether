@@ -29,16 +29,25 @@
   --md-sys-typescale-label-small-font: "Geist";
 }
 
+md-dialog {
+  color-scheme: dark;
+  --md-sys-color-surface: #211e26;
+  --md-sys-color-surface-container-high: #211e26;
+  --md-sys-color-on-surface: #e8e0ed;
+}
+
 body {
   margin: 0;
   background: var(--md-sys-color-background);
   color: var(--md-sys-color-on-surface);
   padding: 16px 32px 28px;
 }
+
 .title {
   align-content: center;
   text-align: center;
 }
+
 h1 {
   margin-bottom: 2px;
 }
