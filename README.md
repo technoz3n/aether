@@ -1,9 +1,11 @@
 <h1 align="center">æther</h1>
 <p align="center">a small self hosted minecraft server frontend</p>
 <br>
-æther is a lightweight, locally hosted dashboard for managing a minecraft java edition server
-it provides a web interface for server controls, console access, and configuration management
-(built with vanilla html, css, typescript, and javascript, powered by bun and material web)
+<div align='center'>
+<p>æther is a lightweight, locally hosted dashboard for managing a minecraft java edition server</p>
+<p>it provides a web interface for server controls, console access, and configuration management</p>
+<p>(built with vanilla html, css, typescript, and javascript, powered by bun and material web)</p>
+</div>
 <h5 align='center'>made by techy <3</h5>
 
 # requirements
