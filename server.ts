@@ -1,5 +1,4 @@
 import { startServer, stopServer, getStatus, sendCommand, onOutput, getLogHistory } from "./src/minecraft.ts";
-console.log("Aether PID:", process.pid);
 Bun.serve({
     hostname: "127.0.0.1",
     port: 3000,

@@ -1,4 +1,3 @@
-
 import type { Subprocess } from "bun";
 
 type MinecraftProcess = Subprocess & {
@@ -55,7 +54,7 @@ export function getStatus() {
     };
 }
 export function startServer() {
-    console.log("Starting Minecraft from PID:", process.pid);
+    console.log("starting minecraft from pid:", process.pid);
     if (minecraftProcess && minecraftProcess.exitCode === null) {
         throw new Error("minecraft server is already running!");
     }
@@ -90,11 +89,6 @@ export function stopServer() {
     return { success: true };
 }
 export function sendCommand(command: string) {
-    console.log({
-        processExists: minecraftProcess !== null,
-        exitCode: minecraftProcess?.exitCode,
-        status: getStatus()
-    });
     if (!minecraftProcess || minecraftProcess.exitCode !== null) {
         throw new Error("minecraft server is not running!");
     }
